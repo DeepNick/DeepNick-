@@ -6,22 +6,113 @@
   <meta name="description" content="DeepNick 的算法博客：题解、笔记与竞赛记录。" />
   <title>DeepNick · 算法博客</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
-  <div class="site-bg"></div>
-  <header class="global-header"><nav class="navbar"><button class="menu-toggle" id="menuToggle" aria-label="打开侧边栏">☰</button><a class="navbar-brand" href="#home">DeepNick</a><div class="nav-links"><a href="#solutions">题解</a><a href="#notes">笔记</a><a href="#timeline">时间线</a><a href="#about">关于我</a></div><div class="nav-tools"><label class="nav-search"><span>⌕</span><input id="navSearch" placeholder="搜索什么..." /></label><button id="themeToggle" class="theme-toggle" aria-label="切换主题">☾</button></div></nav></header>
-  <div class="page-wrap" id="home">
-    <aside class="leftbar" id="leftbar"><section class="profile-card card"><div class="profile-cover"></div><div class="avatar">DN</div><h1>DeepNick</h1><p class="handle">算法竞赛 · C++ · 持续学习</p><p class="profile-bio">把问题想深，把解法写清。<br />记录竞赛，也记录思考。</p><div class="profile-stats"><div><strong>128</strong><span>题解</span></div><div><strong>42</strong><span>专题</span></div><div><strong>3</strong><span>平台</span></div></div><a class="profile-mail" href="mailto:deepnick@proton.me">deepnick@proton.me ↗</a></section><section class="side-card card"><h3>分类</h3><a href="#solutions"><span>全部文章</span><b>24</b></a><a href="#solutions"><span>题解 / Solution</span><b>18</b></a><a href="#notes"><span>算法笔记</span><b>4</b></a><a href="#notes"><span>工程记录</span><b>2</b></a></section><section class="side-card card"><h3>平台</h3><a href="#solutions"><span><i class="platform-dot nowcoder"></i>牛客</span></a><a href="#solutions"><span><i class="platform-dot atcoder"></i>AtCoder</span></a><a href="#solutions"><span><i class="platform-dot codeforces"></i>Codeforces</span></a></section></aside>
-    <main class="content-area"><section class="welcome-card card reveal"><div><span class="kicker">WELCOME TO MY BLOG</span><h2>你好，我是 DeepNick <span>👋</span></h2><p>这里是我的算法实验记录本。你可以找到牛客、AtCoder、Codeforces 题解，也可以翻到一些不太严肃的技术笔记。</p></div><div class="welcome-mark">✦</div></section>
-      <section class="section" id="solutions"><div class="section-title"><div><span class="kicker">RECENT POSTS</span><h2>最近文章</h2></div><button class="pink-btn new-post-btn" id="newSolutionBtn">＋ 新建题解</button></div><div class="post-toolbar card"><label class="wide-search"><span>⌕</span><input id="solutionSearch" type="search" placeholder="搜索题解、算法或关键词..." /></label><div class="platform-filters"><button class="platform-filter active" data-platform="all">全部</button><button class="platform-filter" data-platform="牛客">牛客</button><button class="platform-filter" data-platform="AtCoder">AtCoder</button><button class="platform-filter" data-platform="Codeforces">Codeforces</button></div></div><div class="post-list" id="solutionList"></div></section>
-      <section class="section" id="notes"><div class="section-title"><div><span class="kicker">FIELD NOTES</span><h2>短笔记</h2></div><div class="note-filter"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="算法">算法</button><button class="filter" data-filter="工程">工程</button></div></div><div class="notes-grid" id="notesGrid"></div></section>
-      <section class="section" id="timeline"><div class="section-title"><div><span class="kicker">LIFE LOG</span><h2>时间线</h2></div></div><div class="timeline card"></div></section>
-      <section class="about-card card" id="about"><div class="about-avatar">DN</div><div><span class="kicker">A LITTLE ABOUT ME</span><h2>保持好奇，保持笨拙。</h2><p>写题解不是为了证明做过，而是为了让未来的自己少走一点弯路。</p></div><a href="mailto:deepnick@proton.me" class="pink-btn">Say hello ↗</a></section><footer class="site-footer"><span>© 2024 DeepNick · Built with curiosity.</span><div><button id="exportDataBtn" class="data-export-btn" type="button">同步 data.js</button><a href="#home">回到顶部 ↑</a></div></footer>
+  <div class="site-bg" aria-hidden="true"></div>
+  <header class="global-header">
+    <nav class="navbar" aria-label="主导航">
+      <a class="navbar-brand" href="#home"><svg class="brand-plane" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M1 16 38 3 26 37l-8-12L33 8 13 22z"/><path opacity=".68" d="m14 24 3 4-3 6zM5 3q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/></svg><span>DeepNick</span></a>
+      <div class="nav-links">
+        <a class="current" href="#home">首页</a><a href="#solutions">题解</a><a href="#notes">学习笔记</a><a href="#about">关于我</a>
+      </div>
+      <div class="nav-tools">
+        <label class="nav-search"><span class="search-icon" aria-hidden="true"></span><input id="navSearch" type="search" aria-label="搜索题解" placeholder="搜索题解…" /><kbd> / </kbd></label>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换深色模式" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
+      </div>
+    </nav>
+  </header>
+  <div class="site-shell" id="home">
+    <section class="welcome-card card visible" aria-labelledby="welcomeTitle">
+      <div class="hero-copy">
+        <span class="hero-label">ALGORITHM JOURNAL</span>
+        <h1 id="welcomeTitle">算法竞赛手记</h1>
+        <p>记录牛客、AtCoder 和 Codeforces 的比赛题解与学习笔记。</p>
+        <a class="hero-button" href="#solutions">浏览题解 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      </div>
+      <img class="hero-illustration" src="silver-portrait.jpg" width="1000" height="1000" alt="银灰长发、粉色眼睛的少女在透亮的水珠间微微仰头" fetchpriority="high" />
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path opacity=".38" d="M0 27Q340 100 715 37T1440 32V90H0Z"/>
+        <path opacity=".54" d="M0 39Q280-14 690 44T1440 27V90H0Z"/>
+        <path d="M0 44Q305 9 716 55T1440 37V90H0Z"/>
+      </svg>
+    </section>
+    <main>
+    <div class="page-wrap">
+          <section class="section solution-section" id="solutions">
+            <div class="section-title"><h2><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>最新题解 <small id="resultCount"></small></h2><div class="platform-filters" aria-label="按平台筛选"><button class="platform-filter active" data-platform="all" type="button">全部</button></div><button class="pink-btn new-post-btn" id="newSolutionBtn" type="button">＋ 新建题解</button></div>
+            <button id="activeTopic" class="topic-pill active-topic" type="button" aria-label="清除当前标签筛选" hidden><span id="activeTopicLabel"></span><span aria-hidden="true">×</span></button>
+            <div id="draftNotice" class="draft-notice card" hidden><p>公开版已更新。此浏览器仍在显示本地草稿，可先导出备份。</p><button id="discardDraft" class="ghost-btn" type="button">载入公开版本</button></div>
+            <div class="post-list" id="solutionList" role="list"></div>
+            <nav class="pager" id="solutionPager" aria-label="题解分页"><button id="prevPage" type="button" aria-label="上一页">‹</button><span id="pageNumber" aria-live="polite">1 / 1</span><button id="nextPage" type="button" aria-label="下一页">›</button></nav>
+          </section>
+      <aside class="leftbar" id="leftbar" aria-label="侧边栏">
+        <div class="sidebar-head"><span>作者与分类</span><button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebarContent" aria-expanded="true" aria-label="折叠侧边栏"><span aria-hidden="true">‹</span></button></div>
+        <div id="sidebarContent">
+          <section class="profile-card card">
+            <div class="profile-cover"></div><div class="avatar" aria-hidden="true"></div>
+            <h2>DeepNick</h2><p class="handle">算法竞赛 · C++ · 持续学习</p><p class="profile-bio"></p>
+            <div class="profile-stats"><div><strong>0</strong><span>题解</span></div><div><strong>0</strong><span>比赛</span></div><div><strong>0</strong><span>平台</span></div></div>
+            <a class="profile-mail" href="mailto:deepnick@proton.me">联系作者 ↗</a>
+          </section>
+          <section class="side-card card tag-card"><div class="tag-heading"><h3>题解标签</h3><button id="resetTopic" type="button" class="tag-reset" disabled>重置</button></div><div id="topicFilters" class="tag-list" aria-label="按标签筛选"></div></section>
+          <details class="archive"><summary>文章分类与竞赛平台</summary>
+          <section class="side-card card" id="sidebarCategories"></section>
+          <section class="side-card card" id="sidebarPlatforms"></section>
+          </details>
+        </div>
+      </aside>
+      <div class="content-area">
+        <section class="section" id="notes"><div class="section-title"><h2><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13 4H4v16h16v-9M10 14l1-4 8-8 3 3-8 8Z"/></svg>学习笔记</h2><div class="note-filter"><button class="filter active" data-filter="all" type="button">全部</button><button class="filter" data-filter="算法" type="button">算法</button><button class="filter" data-filter="工程" type="button">工程</button></div></div><div class="notes-grid" id="notesGrid"></div></section>
+        <section class="section" id="timeline"><div class="section-title"><h2><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>时间线</h2></div><div class="timeline card"></div></section>
+        <section class="about-card card" id="about"><div class="about-avatar" aria-hidden="true"></div><div><h2>关于我</h2><p></p></div><a href="mailto:deepnick@proton.me" class="pink-btn">联系我 ↗</a></section>
+      </div>
+    </div>
     </main>
+    <footer class="site-footer"><span>© DeepNick</span><div><button id="exportDataBtn" class="data-export-btn" type="button">导出 data.js</button><a class="top-link" href="#home">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
   </div>
-  <div class="modal" id="solutionModal" aria-hidden="true"><div class="modal-backdrop"></div><article class="modal-card solution-reader card"><button class="modal-close" id="modalClose" aria-label="关闭题解">×</button><div class="reader-header"><div><span class="kicker" id="modalPlatform"></span><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p id="modalBody"></p></div><div class="reader-badge">DN<br><small>READER</small></div></div><div class="reader-layout"><aside class="problem-nav"><div class="problem-nav-title">本场题解</div><div id="problemNav"></div></aside><section class="reader-main"><div class="problem-heading"><span id="modalProblemLetter" class="problem-letter">A</span><div><h3 id="modalProblemTitle"></h3><small id="modalProblemKnowledge"></small></div></div><div class="reader-prose" id="modalProblemBody"></div><div class="modal-code"><div class="code-toolbar"><span><i></i> solution.cpp</span><span id="modalCodeLang">C++</span></div><pre id="modalCode" class="code-view" aria-label="代码"></pre></div></section></div></article></div>
-  <div class="editor-modal" id="editorModal" aria-hidden="true"><div class="modal-backdrop"></div><article class="editor-card card"><button class="modal-close" id="editorClose">×</button><span class="kicker">BLOG EDITOR</span><h2 id="editorHeading">新建比赛题解</h2><p class="editor-hint">一行一个小题，正文格式：A | 题目名称 | 知识点 | 题解正文；代码格式：A | 代码。保存后点击比赛卡片即可查看 A/B/C/D…</p><form id="solutionForm"><input type="hidden" id="editId" /><div class="form-grid"><label>平台<select id="editPlatform"><option>牛客</option><option>AtCoder</option><option>Codeforces</option></select></label><label>比赛日期<input id="editDate" placeholder="2024.08.18" required /></label></div><label>比赛名称<input id="editTitle" placeholder="例如：牛客周赛 Round 157 题解" required /></label><label>比赛摘要<input id="editDesc" placeholder="这场比赛的核心思路..." required /></label><label>所有小题<textarea id="editBody" rows="7" placeholder="A | 小红找数字 | 字符串、模拟 | 写下 A 题题解\nB | 小红的回文串 | 枚举、回文 | 写下 B 题题解" required></textarea></label><label>对应代码<textarea id="editCode" rows="6" placeholder="A | void solve() { ... }\nB | void solve() { ... }"></textarea></label><div class="editor-actions"><button type="button" class="ghost-btn" id="cancelEdit">取消</button><button type="submit" class="pink-btn">保存比赛题解</button></div></form></article></div>
+  <main id="contestPage" hidden aria-labelledby="contestTitle">
+    <div class="contest-sky" aria-hidden="true">
+      <img src="silver-portrait.jpg" alt="" />
+      <svg viewBox="0 0 1440 75" preserveAspectRatio="none">
+        <path opacity=".5" d="M0 41 Q225 0 563 38 T1152 32 T1440 30V75H0Z"/>
+        <path opacity=".5" d="M0 30 Q275 66 665 29 T1230 31 L1440 54V75H0Z"/>
+        <path d="M0 46 Q228 15 534 49 T1070 47 T1440 48V75H0Z"/>
+      </svg>
+    </div>
+    <div class="contest-layout">
+      <aside class="contest-side">
+        <button type="button" id="returnToList">←　返回题解列表</button>
+        <nav id="problemNav" aria-label="本场题目"></nav>
+      </aside>
+      <article class="contest-article">
+        <header>
+          <h1 id="contestTitle" tabindex="-1"></h1>
+          <div id="contestMeta"></div>
+          <p id="contestSummary"></p>
+        </header>
+        <div id="contestProblems"></div>
+        <a class="contest-end" href="#solutions">← 返回全部题解</a>
+      </article>
+    </div>
+  </main>
+  <div class="editor-modal" id="editorModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <article class="editor-card card" role="dialog" aria-modal="true" aria-labelledby="editorHeading">
+      <button type="button" class="modal-close" id="editorClose" aria-label="关闭题解编辑器">×</button>
+      <h2 id="editorHeading">新建比赛题解</h2>
+      <form id="competitionForm">
+        <div class="form-grid"><label>平台<select id="competitionPlatform" required></select></label><label>比赛日期<input id="competitionDate" placeholder="2026.08.23" required></label></div>
+        <label>比赛名称<input id="competitionTitle" required></label>
+        <label>比赛摘要<input id="competitionSummary"></label>
+        <div class="letter-picker"><div class="picker-label">选择题号 <span>可多选</span></div><div id="competitionLetters" class="letter-options"></div></div>
+        <div id="competitionProblems"></div>
+        <div class="editor-actions"><button type="button" class="ghost-btn" id="cancelEdit">取消</button><button type="submit" class="pink-btn">保存比赛题解</button></div>
+      </form>
+    </article>
+  </div>
   <div class="admin-modal" id="adminModal" aria-hidden="true"><div class="modal-backdrop"></div><article class="editor-card card"><button class="modal-close" id="adminClose">×</button><span class="kicker">SITE SETTINGS</span><h2 id="adminHeading">编辑内容</h2><p class="editor-hint">这里修改的是页面信息，不需要改 HTML 文件。</p><form id="adminForm"><div id="adminFields"></div><div class="editor-actions"><button type="button" class="ghost-btn" id="adminCancel">取消</button><button type="submit" class="pink-btn">保存修改</button></div></form></article></div>
-  <input type="file" id="imageUpload" accept="image/*" hidden /><script src="data.js"></script><script src="app.js"></script><script src="editor-state.js"></script><script src="range-fix.js"></script><script src="clear-image.js"></script><script src="editor-fixes.js"></script><script src="custom-editor.js"></script><script src="export-data.js"></script><script src="author-mode.js"></script>
+  <input type="file" id="imageUpload" accept="image/*" hidden /><script src="data.js"></script><script src="draft-store.js"></script><script src="custom-editor.js"></script><script src="app.js"></script><script src="home.js"></script><script src="clear-image.js"></script><script src="export-data.js"></script><script src="author-mode.js"></script>
 </body>
 </html>

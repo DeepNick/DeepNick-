@@ -81,8 +81,8 @@ window.DEEPNICK_DATA = {
     ]
   ],
   "welcome": {
-    "title": "你好，我是 DeepNick 👋",
-    "body": "这里是我的算法实验记录本。你可以找到牛客、AtCoder、Codeforces 题解，也可以翻到一些不太严肃的技术笔记。"
+    "title": "算法竞赛手记",
+    "body": "记录牛客、AtCoder 和 Codeforces 的比赛题解与学习笔记。"
   },
   "timeline": [],
   "about": {
@@ -106,10 +106,3 @@ window.DEEPNICK_DATA = {
     }
   ]
 };
-try {
-  const oldVersion = localStorage.getItem('deepnick-data-version');
-  if (!localStorage.getItem('deepnick-blog-data') || oldVersion !== window.DEEPNICK_DATA_VERSION) {
-    localStorage.setItem('deepnick-blog-data', JSON.stringify(window.DEEPNICK_DATA));
-    localStorage.setItem('deepnick-data-version', window.DEEPNICK_DATA_VERSION);
-  }
-} catch (e) {}
